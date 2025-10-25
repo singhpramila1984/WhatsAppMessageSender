@@ -1,0 +1,130 @@
+Build a full working web app using React (frontend) + Node.js with Express (backend) + MongoDB (database).
+
+App name: WhatsApp Message Bot Panel
+
+🧩 Features Required:
+
+1. **User Authentication**
+   - Login and Register system
+   - JWT authentication
+   - User data saved in MongoDB
+
+2. **Dashboard After Login**
+   - Section: “Connect Google Sheet”
+     - User can paste Google Sheet URL
+     - The Sheet must contain columns: `name`, `number`
+     - Fetch and store this sheet data in backend (using Google Sheets API or CSV download)
+
+3. **Bot Message Panel**
+   - Show “Bot Setup” section with form:
+     - Field to enter API Token (text)
+     - Field to enter “From” WhatsApp number (text)
+     - Select the connected Google Sheet (dropdown if multiple sheets)
+     - Button: “Add Message Step”
+       - Each message step can be of type:
+         - Text Message
+         - Image Message
+         - Video Message
+         - Audio Message
+         - Document Message
+         - Location Message
+       - For each type show required input fields:
+         
+         **Text Message**
+         ```
+         Parameter | Type | Required | Example
+         text | string | Required | "Hello, this is a text message"
+         ```
+
+         **Image Message**
+         ```
+         Parameter | Type | Required | Example
+         imageUrl | string (URL) | Required | "https://example.com/image.jpg"
+         caption | string | Optional | "Check this out!"
+         ```
+
+         **Video Message**
+         ```
+         Parameter | Type | Required | Example
+         videoUrl | string (URL) | Required | "https://example.com/video.mp4"
+         caption | string | Optional | "Watch this video!"
+         ```
+
+         **Audio Message**
+         ```
+         Parameter | Type | Required | Example
+         aacUrl | string (URL) | Required | "https://example.com/audio.aac"
+         ```
+
+         **Document Message**
+         ```
+         Parameter | Type | Required | Example
+         docUrl | string (URL) | Required | "https://example.com/document.pdf"
+         caption | string | Optional | "Please review this document"
+         ```
+
+         **Location Message**
+         ```
+         Parameter | Type | Required | Example
+         lat | number | Required | 37.7749
+         long | number | Required | -122.4194
+         title | string | Optional | "Office Location"
+         ```
+
+   - Allow users to add multiple steps (like a sequence):
+     Example:
+     1. Text: “Hi”
+     2. Text: “I am Yash”
+     3. Image: "https://example.com/image.jpg"
+
+4. **Start Bot**
+   - Button: “Start Bot”
+   - When clicked:
+     - It should fetch all numbers from user’s connected Google Sheet
+     - For each number, sequentially send the configured messages in order via POST request.
+
+   - Example POST request JSON body:
+     ```json
+     {
+       "messageType": "text",
+       "requestType": "POST",
+       "token": "user_given_api_token",
+       "from": "+1234567890",
+       "to": "+9876543210",
+       "text": "Hello from the WhatsApp API!"
+     }
+     ```
+   - The backend will dynamically replace `messageType`, `text`, etc., according to message step type and user’s configuration.
+
+5. **UI/UX Requirements**
+   - Use TailwindCSS for styling
+   - Use clean cards and buttons
+   - Use toast notifications for success/error
+   - Add loading spinner when bot is sending
+   - Show bot progress: e.g. “Sent message 3 of 10”
+
+6. **Backend Routes**
+   - `/auth/register` - create new user
+   - `/auth/login` - login user
+   - `/google-sheet/connect` - connect sheet and fetch data
+   - `/bot/save` - save message steps
+   - `/bot/start` - send messages to all numbers
+
+7. **Database Collections**
+   - `users`: {email, passwordHash, token, sheets: [], botConfig: []}
+   - `botConfig`: {userId, apiToken, fromNumber, sheetData, messages: []}
+
+8. **Tech Stack**
+   - Frontend: React + TailwindCSS + Axios
+   - Backend: Node.js (Express)
+   - Database: MongoDB + Mongoose
+   - Auth: JWT
+   - Deployment Ready: can run on Vercel (frontend) and Render (backend)
+
+🎯 GOAL:
+A complete working app where users can:
+- Register/login
+- Connect a Google Sheet with phone numbers
+- Add message steps (text/image/video/etc.)
+- Click “Start Bot”
+- Automatically send POST requests (WhatsApp messages) to all numbers in sequence.
